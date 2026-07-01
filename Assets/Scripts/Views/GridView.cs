@@ -50,8 +50,17 @@ public class GridView : MonoBehaviour
     void Start()
     {
         _waitCoroutine = new WaitForSeconds(_delay);
-        DrawGrid();
+        //DrawGrid();
         _plane = new Plane(Vector3.up, Vector3.zero);
+    }
+
+    public void SetGrid(Cell[,] grid, float offsetRows, float offsetCols)
+    {
+        _offsetRows = offsetRows;
+        _offsetCol = offsetCols;
+        _cellGrid = grid;
+        rows = _cellGrid.GetLength(0);
+        columns = _cellGrid.GetLength(1);
     }
 
     private void DrawGrid()
@@ -339,9 +348,10 @@ public class Cell : IEquatable<Cell>
     {
         var result = new List<CellCoords>();
         if (_colIndex - 1 >= 0) result.Add(new CellCoords(_rowIndex, _colIndex-1));
+        if (_rowIndex - 1 >= 0) result.Add(new CellCoords(_rowIndex - 1, _colIndex));
         if (_colIndex + 1 < cols) result.Add(new CellCoords(_rowIndex, _colIndex + 1));
         if (_rowIndex + 1 < rows) result.Add(new CellCoords(_rowIndex + 1, _colIndex));
-        if (_rowIndex - 1 >= 0) result.Add(new CellCoords(_rowIndex - 1, _colIndex));
+        
         
         return result.ToArray();
     }
