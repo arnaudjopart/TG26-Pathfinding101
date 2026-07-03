@@ -30,17 +30,20 @@ namespace Scritps.Editor
                 _columns = Mathf.Max(2, e.newValue);
                 colInputField.SetValueWithoutNotify(_columns);
             });*/
-            var prefabProperty = serializedObject.FindProperty("_cellPrefab");
+            var prefabProperty = serializedObject.FindProperty("_obstacleGameObject");
             var rowsProperty = serializedObject.FindProperty("_rows");
             var colProperty = serializedObject.FindProperty("_columns");
+            var textureProperty = serializedObject.FindProperty("_obstacleTexture");
             
             var rowPropertyField = new PropertyField(rowsProperty);
             var colPropertyField = new PropertyField(colProperty);
             var propertyField = new PropertyField(prefabProperty);
+            var texturePropertyField = new PropertyField(textureProperty);
             
             propertyField.Bind(serializedObject);
             rowPropertyField.Bind(serializedObject);
             colPropertyField.Bind(serializedObject);
+            texturePropertyField.Bind(serializedObject);
             
             var generateGridButton = new Button(OnClick)
             {
@@ -57,6 +60,7 @@ namespace Scritps.Editor
             root.Add(label);
             root.Add(container);
             root.Add(propertyField);
+            root.Add(texturePropertyField);
 
             root.Add(clearGridButton);
             root.Add(generateGridButton);

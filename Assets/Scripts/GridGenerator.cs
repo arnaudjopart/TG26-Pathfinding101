@@ -4,7 +4,8 @@ using Object = UnityEngine.Object;
 
 public class GridGenerator : MonoBehaviour
 {
-    [SerializeField] GameObject _cellPrefab;
+    [SerializeField] GameObject _obstacleGameObject;
+    [SerializeField] Texture2D _obstacleTexture;
     [SerializeField] private int _cellSize=1;
     public float _offsetRows;
     public float _offsetCol;
@@ -30,22 +31,21 @@ public class GridGenerator : MonoBehaviour
 
     private void DrawGrid()
     {
-        
-        _cellSize = 1;
-        _offsetRows = -(_rows - 1)*_cellSize / 2f;
-        _offsetCol = -(_columns - 1)*_cellSize / 2f;
-        _cellGrid = new Cell[_rows, _columns];
-        for (var i = 0; i < _rows; i++)
+        _cellGrid = new Cell[_obstacleTexture.width,  _obstacleTexture.height];
+        for (var i = 0; i < _obstacleTexture.width; i++)
         {
-            for (var j = 0; j < _columns; j++)
+            for (var j = 0; j < _obstacleTexture.height; j++)
             {
-                var go = Instantiate(_cellPrefab, transform);
-                go.transform.localPosition = new Vector3(_offsetRows + i * _cellSize, -.5F, _offsetCol + j * _cellSize);
-                go.name = i + "_" + j;
-                _cellGrid[i, j] = new Cell(i, j, go.GetComponent<MeshRenderer>());
+                _cellGrid[i, j] = new Cell(i, j);
+                if (_obstacleTexture.GetPixel(i, j).r != 0)
+                {
+                    _cellGrid[i, j].IsObstacle = true;
+                    var obstacle = Instantiate(_obstacleGameObject, transform);
+                    obstacle.transform.localPosition = new Vector3(i,0,j);
+
+                }
             }
         }
-        
     }
     
     public Cell[,] GetGrid() =>  _cellGrid;
