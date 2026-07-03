@@ -212,6 +212,9 @@
         },
         {
             "m_Id": "d3679429f7584e35b849a0bc1aba5d7f"
+        },
+        {
+            "m_Id": "67b32d71ab85443697cc3bbb838d272e"
         }
     ],
     "m_GroupDatas": [
@@ -492,6 +495,20 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
+                    "m_Id": "49d5a527bc854aa8ac97a6941b91b501"
+                },
+                "m_SlotId": 3
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "67b32d71ab85443697cc3bbb838d272e"
+                },
+                "m_SlotId": 0
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
                     "m_Id": "4bfa950a9f0c471db2fd9941b849e9b5"
                 },
                 "m_SlotId": 1
@@ -625,6 +642,20 @@
             "m_InputSlot": {
                 "m_Node": {
                     "m_Id": "e1545250ef634532b6ff80d5dfc24ec6"
+                },
+                "m_SlotId": 0
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "67b32d71ab85443697cc3bbb838d272e"
+                },
+                "m_SlotId": 2
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "5845409d8ede4e96b7afdcad23f5ab73"
                 },
                 "m_SlotId": 0
             }
@@ -806,9 +837,9 @@
             },
             "m_InputSlot": {
                 "m_Node": {
-                    "m_Id": "5845409d8ede4e96b7afdcad23f5ab73"
+                    "m_Id": "67b32d71ab85443697cc3bbb838d272e"
                 },
-                "m_SlotId": 0
+                "m_SlotId": 1
             }
         },
         {
@@ -1585,6 +1616,31 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
+    "m_ObjectId": "1328c401d7ad4c1ebfb848f6bce36dcf",
+    "m_Id": 2,
+    "m_DisplayName": "Out",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector2Node",
     "m_ObjectId": "15398ff47aaa445d9d3e154b26f12818",
     "m_Group": {
@@ -2001,7 +2057,7 @@
     "m_ObjectId": "278d3ff876414caca49ff541fcc5f8ea",
     "m_Title": "Get UV Coords",
     "m_Position": {
-        "x": -834.0000610351563,
+        "x": -834.0,
         "y": -1450.666748046875
     }
 }
@@ -3889,6 +3945,49 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.AddNode",
+    "m_ObjectId": "67b32d71ab85443697cc3bbb838d272e",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "Add",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": -160.0000762939453,
+            "y": 679.9999389648438,
+            "width": 209.33334350585938,
+            "height": 304.00006103515627
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "9b86827f4b5745139abd2ef690d38baf"
+        },
+        {
+            "m_Id": "909c6bcb994b4e7bbf795deb1a1feb17"
+        },
+        {
+            "m_Id": "1328c401d7ad4c1ebfb848f6bce36dcf"
+        }
+    ],
+    "synonyms": [
+        "addition",
+        "sum",
+        "plus"
+    ],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    }
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.RectangleNode",
     "m_ObjectId": "67b44a27f11b458a91db51bdddb95a33",
     "m_Group": {
@@ -4043,7 +4142,7 @@
     "m_Title": "Cursor Position",
     "m_Position": {
         "x": -2944.66650390625,
-        "y": -237.9999237060547
+        "y": -238.0
     }
 }
 
@@ -5092,6 +5191,31 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
+    "m_ObjectId": "909c6bcb994b4e7bbf795deb1a1feb17",
+    "m_Id": 1,
+    "m_DisplayName": "B",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "B",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.MultiplyNode",
     "m_ObjectId": "9135ef771d954f9b88f5f257029f30cd",
     "m_Group": {
@@ -5307,6 +5431,31 @@
     "m_Value": 0.8999999761581421,
     "m_DefaultValue": 0.5,
     "m_Labels": [],
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
+    "m_ObjectId": "9b86827f4b5745139abd2ef690d38baf",
+    "m_Id": 0,
+    "m_DisplayName": "A",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "A",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
     "m_LiteralMode": false
 }
 
@@ -6306,8 +6455,8 @@
     "m_ObjectId": "c4d0abefe0fc43c99ed4efb6d992e293",
     "m_Title": "WIP offset grid",
     "m_Position": {
-        "x": -3342.0,
-        "y": 158.00010681152345
+        "x": -3341.999755859375,
+        "y": 158.0
     }
 }
 
@@ -6654,7 +6803,7 @@
     "m_ObjectId": "d470b2344b8844198ced706580bc6fc7",
     "m_Title": "Round Pixe position",
     "m_Position": {
-        "x": -2538.0,
+        "x": -2537.999755859375,
         "y": -1237.3333740234375
     }
 }
@@ -7812,8 +7961,8 @@
     "m_ObjectId": "fceb88996ae84c8f8097a8394dd665bf",
     "m_Title": "Draw Grid",
     "m_Position": {
-        "x": -3225.33349609375,
-        "y": 751.3334350585938
+        "x": -3225.333251953125,
+        "y": 751.333251953125
     }
 }
 

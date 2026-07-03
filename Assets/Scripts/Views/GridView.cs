@@ -40,6 +40,7 @@ public class GridView : MonoBehaviour
     private List<Cell> _path;
     [SerializeField] private Material _pathMaterial;
     [SerializeField] private Material _obstacleMaterial;
+    [SerializeField] private MeshRenderer _gridView;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
@@ -63,7 +64,7 @@ public class GridView : MonoBehaviour
         columns = _cellGrid.GetLength(1);
     }
 
-    private void DrawGrid()
+    /*private void DrawGrid()
     {
         _offsetRows = -(rows - 1)*cellSize / 2f;
         _offsetCol = -(columns - 1)*cellSize / 2f;
@@ -78,7 +79,7 @@ public class GridView : MonoBehaviour
                 _cellGrid[i, j] = new Cell(i, j, go.GetComponent<MeshRenderer>());
             }
         }
-    }
+    }*/
 
     // Update is called once per frame
     void Update()
@@ -115,12 +116,14 @@ public class GridView : MonoBehaviour
         if (_plane.Raycast(ray, out var distance))
         {
             var point = ray.GetPoint(distance);
-            int x = Mathf.FloorToInt(point.x-_offsetRows);
-            int z = Mathf.FloorToInt(point.z-_offsetCol);
+            int x = Mathf.FloorToInt(point.x+.5f);
+            int z = Mathf.FloorToInt(point.z+.5f);
             if (x >= 0 && x < rows && z >= 0 && z < columns)
             {
+                
                 var cell = _cellGrid[x, z];
-                if (Keyboard.current.leftShiftKey.IsPressed())
+                _gridView.material.SetVector("_Vector3",new Vector3(x, 0, z));
+                /*if (Keyboard.current.leftShiftKey.IsPressed())
                 {
                     cell.IsObstacle = true;
                     cell.Component.material = _obstacleMaterial;
@@ -130,12 +133,12 @@ public class GridView : MonoBehaviour
                     if (_currentCell != null) _currentCell.Component.material = _defaultMaterial;
                     _currentCell = cell;
                     _currentCell.Component.material = _highlightMaterial;
-                }
+                }*/
             }
             else
             {
-                if(_currentCell!=null) _currentCell.Component.material = _defaultMaterial;
-                _currentCell = null;
+                /*if(_currentCell!=null) _currentCell.Component.material = _defaultMaterial;
+                _currentCell = null;*/
             }
             
             
